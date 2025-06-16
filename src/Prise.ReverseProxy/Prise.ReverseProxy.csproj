@@ -1,61 +1,42 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <TargetFramework>netstandard2.0</TargetFramework>
-    <Title>Prise.ReverseProxy</Title>
-    <PackageId>Prise.ReverseProxy</PackageId>
-    <PackageDescription>Adds support for sharing services between a Prise Host and a Prise Plugin</PackageDescription>
-    <Authors>Maarten Merken</Authors>
-    <Company>MRKN</Company>
-    <PackageTags>plugin;framework;prise;decoupling;assembly;dispatchproxy;proxy</PackageTags>
-    <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);CopyProjectReferencesToPackage</TargetsForTfmSpecificBuildOutput>
-    <Nullable>enable</Nullable>
-    <LangVersion>8</LangVersion>
-    <PackageLicenseUrl>https://raw.githubusercontent.com/merken/Prise/master/LICENSE</PackageLicenseUrl>
-    <PackageProjectUrl>https://github.com/merken/Prise</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/merken/Prise.git</RepositoryUrl>
-    <RepositoryType>git</RepositoryType>
-  </PropertyGroup>
+	<PropertyGroup>
+		<TargetFramework>net6.0</TargetFramework>
+		<Title>Prise.ReverseProxy</Title>
+		<PackageId>Prise.ReverseProxy</PackageId>
+		<PackageDescription>Adds support for sharing services between a Prise Host and a Prise Plugin</PackageDescription>
+		<Authors>Maarten Merken</Authors>
+		<Company>MRKN</Company>
+		<NoWarn>CS8632;CS8625;CS8602;CS8604</NoWarn>
+		<Nullable>disable</Nullable>
+		<LangVersion>8</LangVersion>
+		<ImplicitUsings>false</ImplicitUsings>
+		<GenerateDocumentationFile>false</GenerateDocumentationFile>
+	</PropertyGroup>
 
-  <Target DependsOnTargets="ResolveReferences" Name="CopyProjectReferencesToPackage">
-    <ItemGroup>
-      <BuildOutputInPackage Include="@(ReferenceCopyLocalPaths-&gt;WithMetadataValue('ReferenceSourceTarget', 'ProjectReference'))" />
-    </ItemGroup>
-  </Target>
 
-  <ItemGroup>
-    <PackageReference Include="System.Text.Json" Version="4.6.1" />
-    <PackageReference Include="System.Reflection.Emit" Version="4.7.0" />
-  </ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="System.Text.Json" />
+		<PackageReference Include="System.Reflection.Emit" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <Compile Include="../Prise.Proxy/runtime/DispatchProxy.cs" Link="DispatchProxy.cs" />
-    <Compile Include="../Prise.Proxy/runtime/DispatchProxyGenerator.cs" Link="DispatchProxyGenerator.cs" />
-    <Compile Include="../Prise.Proxy/runtime/IngoreAccessChecksToAttributeBuilder.cs" Link="IngoreAccessChecksToAttributeBuilder.cs" />
-    <Compile Include="../Prise.Proxy/PriseProxyException.cs" Link="PriseProxyException.cs" />
-    <Compile Include="../Prise.Proxy/Infrastructure/IParameterConverter.cs" Link="IParameterConverter.cs" />
-    <Compile Include="../Prise.Proxy/Infrastructure/IResultConverter.cs" Link="IResultConverter.cs" />
-    <Compile Include="../Prise.Proxy/PassthroughParameterConverter.cs" Link="PassthroughParameterConverter.cs" />
-    <Compile Include="../Prise.Proxy/PassthroughResultConverter.cs" Link="PassthroughResultConverter.cs" />
-    <Compile Include="../Prise.Proxy/PriseProxy.cs" Link="PriseProxy.cs" />
-    <Compile Include="../Prise.Proxy/Method.cs" Link="Method.cs" />
-    <Compile Include="../Prise.Proxy/Parameter.cs" Link="Parameter.cs" />
-    <Compile Include="../Prise.Proxy/MethodFindingStrategy.cs" Link="MethodFindingStrategy.cs" />
-    <Compile Include="../Prise.Proxy/ResultConverter.cs" Link="ResultConverter.cs" />
-    <Compile Include="../Prise.Proxy/TaskCompletionSource.cs" Link="TaskCompletionSource.cs" />
-    <Compile Include="../Prise/Infrastructure/JsonSerializerParameterConverter.cs" Link="JsonSerializerParameterConverter.cs" />
-    <Compile Include="../Prise/Infrastructure/JsonSerializerResultConverter.cs" Link="JsonSerializerResultConverter.cs" />
-  </ItemGroup>
-
-  <PropertyGroup>
-    <PackageIcon>icon.png</PackageIcon>
-  </PropertyGroup>
-
-  <ItemGroup>
-    <None Include="../icon.png">
-      <Pack>True</Pack>
-      <PackagePath></PackagePath>
-    </None>
-  </ItemGroup>
+	<ItemGroup>
+		<Compile Include="../Prise.Proxy/runtime/DispatchProxy.cs" Link="DispatchProxy.cs" />
+		<Compile Include="../Prise.Proxy/runtime/DispatchProxyGenerator.cs" Link="DispatchProxyGenerator.cs" />
+		<Compile Include="../Prise.Proxy/runtime/IngoreAccessChecksToAttributeBuilder.cs" Link="IngoreAccessChecksToAttributeBuilder.cs" />
+		<Compile Include="../Prise.Proxy/PriseProxyException.cs" Link="PriseProxyException.cs" />
+		<Compile Include="../Prise.Proxy/Infrastructure/IParameterConverter.cs" Link="IParameterConverter.cs" />
+		<Compile Include="../Prise.Proxy/Infrastructure/IResultConverter.cs" Link="IResultConverter.cs" />
+		<Compile Include="../Prise.Proxy/PassthroughParameterConverter.cs" Link="PassthroughParameterConverter.cs" />
+		<Compile Include="../Prise.Proxy/PassthroughResultConverter.cs" Link="PassthroughResultConverter.cs" />
+		<Compile Include="../Prise.Proxy/PriseProxy.cs" Link="PriseProxy.cs" />
+		<Compile Include="../Prise.Proxy/Method.cs" Link="Method.cs" />
+		<Compile Include="../Prise.Proxy/Parameter.cs" Link="Parameter.cs" />
+		<Compile Include="../Prise.Proxy/MethodFindingStrategy.cs" Link="MethodFindingStrategy.cs" />
+		<Compile Include="../Prise.Proxy/ResultConverter.cs" Link="ResultConverter.cs" />
+		<Compile Include="../Prise.Proxy/TaskCompletionSource.cs" Link="TaskCompletionSource.cs" />
+		<Compile Include="../Prise/Infrastructure/JsonSerializerParameterConverter.cs" Link="JsonSerializerParameterConverter.cs" />
+		<Compile Include="../Prise/Infrastructure/JsonSerializerResultConverter.cs" Link="JsonSerializerResultConverter.cs" />
+	</ItemGroup>
 
 </Project>
