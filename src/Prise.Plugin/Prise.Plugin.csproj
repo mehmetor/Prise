@@ -2,7 +2,7 @@
 
 	<PropertyGroup>
 		<TargetFramework>net6.0</TargetFramework>
-    <PlatformTarget>x86</PlatformTarget>
+    
 		<Title>Prise.Plugin</Title>
 		<PackageId>Prise.Plugin</PackageId>
 		<PackageDescription>Prise, A .NET Plugin Framework!</PackageDescription>
@@ -13,6 +13,7 @@
 		<Nullable>disable</Nullable>
 		<GenerateDocumentationFile>false</GenerateDocumentationFile>
 		<Platforms>AnyCPU;x86</Platforms>
+		<PlatformTarget>x86</PlatformTarget>
 	</PropertyGroup>
 
 </Project>

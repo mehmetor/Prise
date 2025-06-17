@@ -2,7 +2,7 @@
 
 	<PropertyGroup>
 		<TargetFramework>net6.0</TargetFramework>
-    <PlatformTarget>x86</PlatformTarget>
+    
 		<Title>Prise.ReverseProxy</Title>
 		<PackageId>Prise.ReverseProxy</PackageId>
 		<PackageDescription>Adds support for sharing services between a Prise Host and a Prise Plugin</PackageDescription>
@@ -13,9 +13,9 @@
 		<LangVersion>8</LangVersion>
 		<ImplicitUsings>false</ImplicitUsings>
 		<GenerateDocumentationFile>false</GenerateDocumentationFile>
-		<Platforms>x86</Platforms>
+		<Platforms>AnyCPU;x86</Platforms>
+		<PlatformTarget>x86</PlatformTarget>
 	</PropertyGroup>
-
 
 	<ItemGroup>
 		<PackageReference Include="System.Text.Json" />
