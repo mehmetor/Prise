@@ -35,7 +35,7 @@ namespace Prise.AssemblyScanning
                 throw new AssemblyScanningException($"startingPath {startingPath} is not rooted, this must be a absolute path!");
 
             if (fileTypes == null)
-                fileTypes = new List<string> { "*.dll" };
+                fileTypes = new List<string> { "VisionEYE.Plugin.*.dll" };
 
             var results = new List<AssemblyScanResult>();
             foreach (var directory in this.directoryTraverser.TraverseDirectories(startingPath))
