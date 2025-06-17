@@ -2,6 +2,7 @@
 
 	<PropertyGroup>
 		<TargetFramework>net6.0</TargetFramework>
+    <PlatformTarget>x86</PlatformTarget>
 		<Title>Prise.Proxy</Title>
 		<PackageId>Prise.Proxy</PackageId>
 		<PackageDescription>Prise, A .NET Plugin Framework!</PackageDescription>
@@ -12,6 +13,7 @@
 		<LangVersion>8</LangVersion>
 		<ImplicitUsings>false</ImplicitUsings>
 		<GenerateDocumentationFile>false</GenerateDocumentationFile>
+		<Platforms>AnyCPU;x86</Platforms>
 	</PropertyGroup>
 
 	<ItemGroup>

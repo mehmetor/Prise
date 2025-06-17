@@ -11,6 +11,7 @@
 		<NoWarn>CS8632;CS8625;CS8602;CS8604</NoWarn>
 		<Nullable>disable</Nullable>
 		<GenerateDocumentationFile>false</GenerateDocumentationFile>
+		<Platforms>AnyCPU;x86</Platforms>
 	</PropertyGroup>
 
 	<PropertyGroup>
