@@ -13,8 +13,6 @@
 		<LangVersion>8</LangVersion>
 		<ImplicitUsings>false</ImplicitUsings>
 		<GenerateDocumentationFile>false</GenerateDocumentationFile>
-		<Platforms>AnyCPU;x86</Platforms>
-		<PlatformTarget>x86</PlatformTarget>
 	</PropertyGroup>
 
 	<ItemGroup>
