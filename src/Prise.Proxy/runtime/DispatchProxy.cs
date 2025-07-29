@@ -1,4 +1,7 @@
-namespace System.Reflection
+using System.Reflection;
+using Prise.Reflection;
+
+namespace Prise.Reflection
 {
     /// <summary>
     /// DispatchProxy provides a mechanism for the instantiation of proxy objects and handling of

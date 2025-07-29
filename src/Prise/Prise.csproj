@@ -8,7 +8,7 @@
 		<Company>MRKN</Company>
 		<LangVersion>9</LangVersion>
 		<ImplicitUsings>false</ImplicitUsings>
-		<NoWarn>CS8632;CS8625;CS8602;CS8604</NoWarn>
+		<NoWarn>CS8632;CS8625;CS8602;CS8604;CS8073</NoWarn>
 		<Nullable>disable</Nullable>
 		<GenerateDocumentationFile>false</GenerateDocumentationFile>
 	</PropertyGroup>

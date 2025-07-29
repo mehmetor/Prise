@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using Prise.Reflection;
 
 namespace Prise.Proxy
 {
@@ -194,7 +195,7 @@ namespace Prise.Proxy
     /// Every call from the Host to the Plugin will go through here.
     /// </summary>
     /// <typeparam name="T">The Plugin type</typeparam>
-    public class PriseProxy<T> : DispatchProxy, IDisposable
+    public class PriseProxy<T> : Prise.Reflection.DispatchProxy, IDisposable
     {
         private IParameterConverter parameterConverter;
         private IResultConverter resultConverter;
@@ -204,7 +205,7 @@ namespace Prise.Proxy
         protected override object Invoke(MethodInfo targetMethod, object[] args) => PriseProxy.Invoke(this.remoteObject,
             targetMethod, args, this.parameterConverter, this.resultConverter);
 
-        public static object Create() => Create<T, PriseProxy<T>>();
+        public static object Create() => Prise.Reflection.DispatchProxy.Create<T, PriseProxy<T>>();
 
         internal PriseProxy<T> SetRemoteObject(object remoteObject)
         {
