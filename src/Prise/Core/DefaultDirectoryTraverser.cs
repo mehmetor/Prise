@@ -8,9 +8,17 @@ namespace Prise
     {
         public IEnumerable<string> TraverseDirectories(string startingPath)
         {
-            var directories = Directory.GetDirectories(startingPath);
-            if (!directories.Any())
-                directories = directories.Union(new[] { startingPath }).ToArray();
+            var directories = new List<string> { startingPath };
+            
+            try {
+                var subDirectories = Directory.GetDirectories(startingPath)
+                    .Where(d => !d.EndsWith($"{Path.DirectorySeparatorChar}backups") && 
+                                !d.EndsWith($"{Path.DirectorySeparatorChar}updates") &&
+                                !d.EndsWith($"{Path.DirectorySeparatorChar}logs"));
+                
+                directories.AddRange(subDirectories);
+            }
+            catch (IOException) { } // Dizin erişim hatalarını yut
 
             return directories;
         }
@@ -18,7 +26,7 @@ namespace Prise
         public IEnumerable<string> TraverseFiles(string directory, IEnumerable<string> fileTypes)
         {
             return fileTypes
-                .SelectMany(p => Directory.GetFiles(directory, p, SearchOption.AllDirectories))
+                .SelectMany(p => Directory.GetFiles(directory, p, SearchOption.TopDirectoryOnly))
                 // ExcludeRuntimesFolder
                 .Where(f => !f.Contains($"{Path.DirectorySeparatorChar}runtimes{Path.DirectorySeparatorChar}"));
         }
